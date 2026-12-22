@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b3c">
+<meta name="description" content="Nadir: a two-action symptom check for people receiving chemotherapy. Emergency now, or contact your oncology team today. A hackathon prototype, not a diagnosis.">
+<title>Nadir - chemotherapy symptom check</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="app" id="appFrame">
+<div class="proto" role="note">
+  <strong data-i18n="protoTag">Hackathon prototype</strong>
+  <span data-i18n="protoBody">Rules are simulated from published guidance for a student competition and are not clinically validated. Do not use this for a real medical decision.</span>
+</div>
+
+<header class="topbar">
+  <div class="brand" dir="ltr">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="mark"><path d="M12 2.5v19M2.5 12h19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Nadir<span class="dot">.</span></span>
+  </div>
+  <div class="topbar-actions">
+    <button id="modeToggle" class="ghost" type="button" aria-pressed="false" data-i18n="modePhone">Phone</button>
+    <button id="langToggle" class="ghost" type="button" aria-label="Switch language">العربية</button>
+    <button id="navLog" class="ghost" type="button" data-i18n="navLog">Log</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. START -->
+  <section id="screen-start" class="screen active" aria-labelledby="startTitle">
+    <h1 id="startTitle" data-i18n="startTitle">Is this an emergency?</h1>
+    <p class="lede" data-i18n="startLede">Eight short questions for someone having chemotherapy. Nadir gives you one of two answers, and the reason for it.</p>
+
+    <div class="outcomes">
+      <div class="outcome outcome-er">
+        <span class="pill" data-i18n="actionErShort">Emergency now</span>
+        <p data-i18n="startEr">A red flag is present. Go to the emergency room.</p>
+      </div>
+      <div class="outcome outcome-call">
+        <span class="pill" data-i18n="actionCallShort">Contact your team today</span>
+        <p data-i18n="startCall">No red flag was reported. Contact your oncology team today and tell them what you answered.</p>
+      </div>
+    </div>
+
+    <p class="never" data-i18n="neverClears">Nadir never clears anyone. It has no "stay home" or "wait and see" answer, and it is not a diagnosis.</p>
+
+    <div class="modes">
+      <button id="startBtn" class="mode mode-primary" type="button">
+        <span class="mode-title" data-i18n="modeTriage">Symptom check</span>
+        <span class="mode-sub" data-i18n="modeTriageSub">Eight questions. Emergency now, or contact your team today.</span>
+      </button>
+      <button id="labsBtn" class="mode mode-secondary" type="button">
+        <span class="mode-title" data-i18n="modeLabs">Explain my lab report</span>
+        <span class="mode-sub" data-i18n="modeLabsSub">A photo or PDF of a blood test, explained value by value in Arabic and English.</span>
+      </button>
+    </div>
+
+    <div class="links">
+      <button class="ghost" type="button" id="navRules" data-i18n="navRules">Rules and sources</button>
+      <span class="muted" data-i18n="offlineNote">Works offline after the first visit.</span>
+    </div>
+  </section>
+
+  <!-- 2. FORM -->
+  <section id="screen-form" class="screen" aria-labelledby="formTitle">
+    <h2 id="formTitle" data-i18n="formTitle">Your answers</h2>
+    <p class="muted small" data-i18n="formHint">Answer for right now. If you are answering for someone else, answer as they are.</p>
+    <form id="triageForm" novalidate>
+      <div class="form-grid">
+        <div class="form-main">
+          <div id="questions"></div>
+          <fieldset class="ctx">
+            <legend data-i18n="ctxLegend">About the treatment</legend>
+            <div id="contextFields"></div>
+          </fieldset>
+          <p id="formError" class="error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" id="backBtn" class="ghost" data-i18n="back">Back</button>
+            <button type="submit" class="primary" data-i18n="submit">Get the answer</button>
+          </div>
+        </div>
+        <aside class="form-rail" aria-live="polite">
+          <p class="rail-progress" id="railProgress"></p>
+          <ul class="rail-list" id="railSummary"></ul>
+        </aside>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. RESULT -->
+  <section id="screen-result" class="screen" aria-labelledby="resultAction">
+    <div id="resultCard" class="result-card">
+      <p class="eyebrow" data-i18n="resultEyebrow">The answer</p>
+      <h2 id="resultAction" class="action">-</h2>
+      <p id="resultAdvice" class="advice">-</p>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-main">
+        <div class="reason">
+          <h3 data-i18n="whyTitle">Why</h3>
+          <p id="resultRuleTitle" class="rule-title">-</p>
+          <p id="resultRationale" class="rationale">-</p>
+          <div id="alsoBox" class="also" hidden>
+            <h4 data-i18n="alsoTitle">Also recorded</h4>
+            <ul id="alsoList"></ul>
+          </div>
+        </div>
+      </div>
+      <aside class="result-side">
+        <details id="sourceBox" open>
+          <summary data-i18n="sourceSummary">Source for this rule</summary>
+          <p id="resultSource" class="source">-</p>
+          <p id="resultLocator" class="locator">-</p>
+          <a id="resultSourceLink" class="src-link" target="_blank" rel="noopener noreferrer" href="#">Open the guideline</a>
+        </details>
+        <p id="reviewFlag" class="review" hidden></p>
+      </aside>
+    </div>
+
+    <p class="disclaimer" id="resultDisclaimer">-</p>
+
+    <div class="result-actions">
+      <button id="printBtn" class="primary" type="button" data-i18n="print">Print the one-page summary</button>
+      <button id="againBtn" class="ghost" type="button" data-i18n="again">Start again</button>
+      <button id="logBtn" class="ghost" type="button" data-i18n="navLog">Log</button>
+    </div>
+    <p id="resultMeta" class="muted small"></p>
+  </section>
+
+  <!-- 4. LOG -->
+  <section id="screen-log" class="screen" aria-labelledby="logTitle">
+    <h2 id="logTitle" data-i18n="logTitle">Decision log</h2>
+    <p class="muted small" data-i18n="logHint">Stored only in this browser. Nothing is sent to a server except the answers you submit for the decision itself, and the server keeps nothing.</p>
+    <div id="logList" class="log-list"></div>
+    <div class="result-actions">
+      <button id="exportBtn" class="ghost" type="button" data-i18n="export">Download the log</button>
+      <button id="clearBtn" class="ghost danger" type="button" data-i18n="clear">Delete the log</button>
+      <button id="logBack" class="ghost" type="button" data-i18n="back">Back</button>
+    </div>
+  </section>
+
+  <!-- 4b. LAB UPLOAD -->
+  <section id="screen-labs" class="screen" aria-labelledby="labsTitle">
+    <h2 id="labsTitle" data-i18n="labsTitle">Explain my lab report</h2>
+    <p class="muted small" data-i18n="labsIntro">Upload a photo or PDF of a blood test. Nadir shows each value, the range printed on your own report, and whether the value sits inside or outside it. It does not interpret the numbers.</p>
+
+    <div class="upload">
+      <label class="file-label" for="labsFile">
+        <span data-i18n="labsPick">Choose a photo or PDF</span>
+      </label>
+      <input id="labsFile" type="file" accept="image/*,application/pdf" capture="environment">
+      <p class="muted small" data-i18n="labsPickHint">Straight on, in good light. Nothing is stored on the server.</p>
+      <img id="labsPreview" alt="" hidden>
+    </div>
+
+    <details class="paste">
+      <summary data-i18n="labsPasteSummary">Or paste the text of the report</summary>
+      <textarea id="labsText" rows="6" data-i18n-ph="labsPastePlaceholder" placeholder="Haemoglobin 9.8 g/dL 12.0 - 15.0"></textarea>
+      <button id="labsTextBtn" class="ghost" type="button" data-i18n="labsPasteBtn">Explain this text</button>
+    </details>
+
+    <p id="labsError" class="error" role="alert" hidden></p>
+    <div class="result-actions">
+      <button id="labsBack" class="ghost" type="button" data-i18n="back">Back</button>
+    </div>
+  </section>
+
+  <!-- 4c. LAB RESULT -->
+  <section id="screen-labs-result" class="screen" aria-labelledby="labsResultTitle">
+    <h2 id="labsResultTitle" data-i18n="labsResultTitle">What your report says</h2>
+    <p id="labsCounts" class="muted small"></p>
+    <div id="labsItems" class="lab-list"></div>
+    <div id="labsUnreadBox" class="unread-box" hidden>
+      <h3 data-i18n="labsUnreadTitle">Not read confidently</h3>
+      <p class="muted small" data-i18n="labsUnreadHint">Nadir does not guess. Check these lines with your team.</p>
+      <ul id="labsUnread"></ul>
+    </div>
+    <div class="questions-box">
+      <h3 data-i18n="labsQuestionsTitle">Questions to ask your oncology team</h3>
+      <ol id="labsQuestions"></ol>
+    </div>
+    <p id="labsDisclaimer" class="disclaimer"></p>
+    <div class="result-actions">
+      <button id="labsPrintBtn" class="primary" type="button" data-i18n="labsPrint">Print this explanation</button>
+      <button id="labsAgainBtn" class="ghost" type="button" data-i18n="again">Start again</button>
+    </div>
+  </section>
+
+  <!-- 5. RULES -->
+  <section id="screen-rules" class="screen" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle" data-i18n="rulesTitle">Rules and sources</h2>
+    <p class="muted small" id="rulesMeta"></p>
+    <div id="rulesList" class="rules-list"></div>
+    <div class="result-actions">
+      <button id="navReview" class="primary" type="button" data-i18n="openReview">Open the clinician review</button>
+      <button id="rulesBack" class="ghost" type="button" data-i18n="back">Back</button>
+    </div>
+  </section>
+
+  <!-- 6. CLINICIAN REVIEW -->
+  <section id="screen-review" class="screen" aria-labelledby="reviewTitle">
+    <h2 id="reviewTitle" data-i18n="reviewTitle">Clinician review</h2>
+    <p class="muted small" data-i18n="reviewIntro">Read each rule with its citation and record accept, edit or reject. Decisions are written to data/review.json, so the review state travels with the code. Edit and reject require a note.</p>
+    <p id="reviewSummary" class="review-summary"></p>
+    <div class="review-controls">
+      <label for="reviewerName" data-i18n="reviewerName">Reviewer</label>
+      <input id="reviewerName" type="text" placeholder="Dr. ..." autocomplete="name">
+    </div>
+    <div class="review-grid">
+      <div id="reviewList" class="review-list" role="list"></div>
+      <aside id="reviewDetail" class="review-detail"></aside>
+    </div>
+    <div class="result-actions">
+      <button id="reviewBack" class="ghost" type="button" data-i18n="back">Back</button>
+    </div>
+  </section>
+</main>
+
+<!-- Printable one-pager, hidden on screen -->
+<section id="printSheet" class="print-sheet" aria-hidden="true"></section>
+
+<footer class="foot">
+  <p data-i18n="footLine">Nadir is a triage aid, not a diagnosis, and not a substitute for a clinician. If you are worried at any point, go to the emergency room.</p>
+</footer>
+</div>
+
+<script src="/static/engine.js"></script>
+<script src="/static/voice.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/voiceui.js"></script>
+<script src="/static/labs.js"></script>
+<script src="/static/review.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+{
+  "triage": {
+    "cases": 38,
+    "action_agreement": 38,
+    "primary_rule_agreement": 38,
+    "red_flag_cases": 25,
+    "red_flag_false_negatives": 0,
+    "rules": 17,
+    "flagged": 10,
+    "rules_version": "2.0.0"
+  },
+  "extraction_text": {
+    "table": {
+      "expected": 7,
+      "extracted": 7,
+      "value": 7,
+      "range": 7,
+      "position": 7,
+      "unread": 0
+    },
+    "colon": {
+      "expected": 4,
+      "extracted": 4,
+      "value": 4,
+      "range": 4,
+      "position": 4,
+      "unread": 0
+    },
+    "two_column": {
+      "expected": 4,
+      "extracted": 4,
+      "value": 4,
+      "range": 4,
+      "position": 4,
+      "unread": 0
+    },
+    "ocr_damage": {
+      "expected": 3,
+      "extracted": 1,
+      "value": 1,
+      "range": 1,
+      "position": 1,
+      "unread": 2
+    },
+    "arabic_labels": {
+      "expected": 2,
+      "extracted": 2,
+      "value": 2,
+      "range": 2,
+      "position": 2,
+      "unread": 0
+    }
+  },
+  "extraction_ocr": {
+    "english_photo": {
+      "expected": 8,
+      "extracted": 8,
+      "value": 8,
+      "range": 8,
+      "position": 8,
+      "unread": 0,
+      "seconds": 10,
+      "engine": "tesseract eng+ara merged",
+      "refused": false
+    },
+    "arabic_photo": {
+      "expected": 6,
+      "extracted": 6,
+      "value": 6,
+      "range": 6,
+      "position": 6,
+      "unread": 0,
+      "seconds": 7,
+      "engine": "tesseract eng+ara merged",
+      "refused": false
+    },
+    "arabic_photo_skewed_shadowed": {
+      "expected": 6,
+      "extracted": 4,
+      "value": 4,
+      "range": 4,
+      "position": 4,
+      "unread": 2,
+      "seconds": 8,
+      "engine": "tesseract eng+ara merged",
+      "refused": false
+    },
+    "phone_photo_on_desk": {
+      "expected": 6,
+      "extracted": 4,
+      "value": 4,
+      "range": 4,
+      "position": 4,
+      "unread": 3,
+      "seconds": 10,
+      "engine": "tesseract eng+ara merged",
+      "refused": false
+    },
+    "landscape_two_column": {
+      "expected": 6,
+      "extracted": 6,
+      "value": 5,
+      "range": 6,
+      "position": 5,
+      "unread": 1,
+      "seconds": 11,
+      "engine": "tesseract eng+ara merged",
+      "refused": false
+    },
+    "multi_page_pdf_text_layer": {
+      "expected": 6,
+      "extracted": 6,
+      "value": 6,
+      "range": 6,
+      "position": 6,
+      "unread": 0,
+      "seconds": 0,
+      "engine": "pdftotext -layout",
+      "refused": false
+    },
+    "arabic_pdf_unusable_text_layer": {
+      "expected": 6,
+      "extracted": 0,
+      "value": 0,
+      "range": 0,
+      "position": 0,
+      "unread": 0,
+      "seconds": 10,
+      "engine": "tesseract(eng+ara)+pdftoppm",
+      "refused": true
+    }
+  },
+  "confidence": {
+    "skewed": {
+      "0": {
+        "correct": 4,
+        "wrong": 0,
+        "unread": 2
+      },
+      "40": {
+        "correct": 4,
+        "wrong": 0,
+        "unread": 2
+      },
+      "60": {
+        "correct": 3,
+        "wrong": 0,
+        "unread": 3
+      }
+    },
+    "desk_photo": {
+      "0": {
+        "correct": 4,
+        "wrong": 0,
+        "unread": 3
+      },
+      "40": {
+        "correct": 4,
+        "wrong": 0,
+        "unread": 3
+      },
+      "60": {
+        "correct": 3,
+        "wrong": 0,
+        "unread": 4
+      }
+    }
+  },
+  "node": {
+    "voice": {
+      "total": 29,
+      "mismatches": [],
+      "ambiguous": []
+    },
+    "offline_parity": {
+      "total": 38,
+      "mismatches": []
+    }
+  }
+}

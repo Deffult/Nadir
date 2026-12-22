@@ -1,0 +1,23 @@
+# Local secrets: never commit one
+.env
+.env.*
+*.local
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# Node (the frontend has no build step, but keep a stray install out)
+node_modules/
+
+# Generated at run time by run.sh / the parity test
+app/static/data/catalog.json
+tests/cases.json
+
+# Clinician review ledger: local runtime state, not source
+data/review.json
+data/*.tmp

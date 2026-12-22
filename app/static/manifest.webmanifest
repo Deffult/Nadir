@@ -1,0 +1,14 @@
+{
+  "name": "Nadir - chemotherapy symptom check",
+  "short_name": "Nadir",
+  "description": "Two-action triage aid for people receiving chemotherapy: emergency now, or contact your oncology team today.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#0b3b3c",
+  "lang": "en",
+  "dir": "auto",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
