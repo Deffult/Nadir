@@ -69,7 +69,6 @@ The 113 tests cover 38 clinical cases, five report layouts plus seven synthetic 
 | [RULES.md](RULES.md) | every rule in plain language, its citation, and the open questions for a clinician |
 | [EVALUATION.md](EVALUATION.md) | measured accuracy, the confidence-threshold trade-off, and what is not measured |
 | [DEVPOST.md](DEVPOST.md) | the submission writeup |
-| [DEMO_SCRIPT.md](DEMO_SCRIPT.md) | shot list for the demo video |
 
 ## How it is built
 
