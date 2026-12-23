@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nadir">
+  <rect width="512" height="512" rx="96" fill="#0b3b3c"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#9fd3c7" stroke-width="26"/>
+  <path d="M256 76v360M76 256h360" stroke="#f6f5f0" stroke-width="26" stroke-linecap="round"/>
+</svg>
